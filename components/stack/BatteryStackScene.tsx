@@ -185,7 +185,7 @@ function Assembly({
       {/* cells */}
       <Instances limit={MODULES * CELLS_PER_MODULE}>
         <boxGeometry args={[CELL_W, CELL_H, CELL_D]} />
-        <meshStandardMaterial color="#AEB3BA" metalness={0.75} roughness={0.38} envMapIntensity={1} />
+        <meshStandardMaterial color="#C4C8CE" metalness={0.7} roughness={0.3} envMapIntensity={1.45} />
         {Array.from({ length: MODULES * CELLS_PER_MODULE }, (_, i) => (
           <Instance
             key={i}
@@ -261,9 +261,10 @@ function Assembly({
       {/* pulse */}
       <pointLight ref={pulseLight} color="#FF4D00" intensity={0} distance={3.2} decay={2} />
 
-      <ambientLight intensity={0.32} />
-      <directionalLight position={[5, 7, 8]} intensity={0.85} />
-      <directionalLight position={[-6, 2, 4]} intensity={0.25} />
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[5, 7, 8]} intensity={1.0} />
+      <directionalLight position={[-6, 2, 4]} intensity={0.3} />
+      <directionalLight position={[0, 1, 10]} intensity={0.45} />
 
       <Environment resolution={64}>
         <Lightformer intensity={1.4} position={[0, 4, 6]} scale={[10, 1.4, 1]} color="#E7E9EC" />
