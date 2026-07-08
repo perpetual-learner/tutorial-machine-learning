@@ -1,37 +1,35 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
 
+/**
+ * Standard section reveal: opacity + ≤24px rise, once, --ease-settle.
+ * Reduced motion: opacity only. This is the ONLY generic scroll effect on
+ * the site — everything else is either static or a signature moment.
+ */
 export default function Reveal({
   children,
-  delay = 0,
-  y = 22,
   className = "",
+  delay = 0,
   as = "div",
 }: {
   children: ReactNode;
-  delay?: number;
-  y?: number;
   className?: string;
-  as?: "div" | "li" | "section" | "span";
+  delay?: number;
+  as?: "div" | "section" | "li" | "span";
 }) {
   const reduce = useReducedMotion();
-  const MotionTag = motion[as];
-
+  const Tag = motion[as];
   return (
-    <MotionTag
-      className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
+    <Tag
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{
-        duration: 0.7,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 }

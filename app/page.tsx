@@ -1,31 +1,24 @@
 import Hero from "@/components/hero/Hero";
-import OpeningStatement from "@/components/sections/OpeningStatement";
-import BillClue from "@/components/sections/BillClue";
 import Problem from "@/components/sections/Problem";
-import Approach from "@/components/sections/Approach";
-import PeakShaving from "@/components/sections/PeakShaving";
-import NotEveryFacility from "@/components/sections/NotEveryFacility";
-import Personas from "@/components/sections/Personas";
-import EnergyStrategy from "@/components/sections/EnergyStrategy";
-import Industries from "@/components/sections/Industries";
-import WhyNow from "@/components/sections/WhyNow";
-import ContactForm from "@/components/sections/ContactForm";
+import Segments from "@/components/sections/Segments";
+import WhatWeDo from "@/components/sections/WhatWeDo";
+import Credibility from "@/components/sections/Credibility";
+import Process from "@/components/sections/Process";
+import Calculator from "@/components/calculator/Calculator";
+import Faq from "@/components/sections/Faq";
 
+// Section order per the SEO strategy doc's homepage flow.
 export default function Home() {
   return (
     <>
       <Hero />
-      <OpeningStatement />
-      <BillClue />
       <Problem />
-      <Approach />
-      <PeakShaving />
-      <NotEveryFacility />
-      <Personas />
-      <EnergyStrategy />
-      <Industries />
-      <WhyNow />
-      <ContactForm />
+      <Segments />
+      <WhatWeDo />
+      <Credibility />
+      <Process />
+      <Calculator />
+      <Faq />
     </>
   );
 }

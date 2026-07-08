@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+// Token source of truth: DESIGN_PLAN.md §3–6. Accent = "Molten" pair (signed off).
+// One accent hue; `accent` on dark surfaces, `accent-deep` on paper. Never a wash.
 const config: Config = {
   content: [
     "./app/**/*.{ts,tsx}",
@@ -9,59 +11,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0A0B0D",
-        carbon: "#121316",
-        graphite: "#1B1D21",
+        carbon: "#0A0A0B",
+        graphite: "#141517",
+        steel: "#26282C",
         ash: "#8A8F98",
-        mist: "#C7CAD1",
-        snow: "#F5F5F7",
-        cloud: "#F4F4F6",
-        current: {
-          DEFAULT: "#FF2D2D",
-          amber: "#FF6B2C",
-          magenta: "#FF2D55",
+        titanium: "#B9BDC4",
+        paper: "#F4F4F2",
+        iron: "#3A3D42",
+        accent: {
+          DEFAULT: "#FF4D00", // oklch(0.668 0.224 37.0) — 5.95:1 on carbon
+          deep: "#B93A00", //    oklch(0.530 0.172 38.4) — 5.20:1 on paper
         },
-        electric: "#2FD4FF",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       letterSpacing: {
+        display: "-0.035em",
         tightest: "-0.045em",
       },
       maxWidth: {
         container: "1240px",
       },
-      backgroundImage: {
-        "current-gradient":
-          "linear-gradient(100deg, #FF2D55 0%, #FF2D2D 45%, #FF6B2C 100%)",
-        "radial-glow":
-          "radial-gradient(60% 60% at 50% 40%, rgba(255,45,45,0.18) 0%, rgba(10,11,13,0) 70%)",
+      transitionTimingFunction: {
+        settle: "cubic-bezier(0.16, 1, 0.3, 1)",
+        relay: "cubic-bezier(0.7, 0, 0.2, 1)",
       },
-      keyframes: {
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        sheen: {
-          "0%": { backgroundPosition: "0% 50%" },
-          "100%": { backgroundPosition: "200% 50%" },
-        },
-        "pulse-slow": {
-          "0%, 100%": { opacity: "0.4" },
-          "50%": { opacity: "0.9" },
-        },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-      },
-      animation: {
-        "fade-up": "fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both",
-        sheen: "sheen 6s linear infinite",
-        "pulse-slow": "pulse-slow 4s ease-in-out infinite",
-        marquee: "marquee 38s linear infinite",
+      transitionDuration: {
+        tick: "150ms",
+        move: "400ms",
+        scene: "900ms",
       },
     },
   },

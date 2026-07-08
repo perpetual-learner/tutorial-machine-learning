@@ -1,8 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { brand, homeMeta } from "@/lib/copy";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -10,9 +18,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-mono",
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -20,36 +29,25 @@ const SITE_URL = "https://faradaybess.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "FaradayBESS | BESS Malaysia for TNB Maximum Demand & Peak Shaving",
-  description:
-    "Reduce TNB Maximum Demand charges with FaradayBESS. We help Malaysian commercial and industrial customers audit energy usage, optimize peak demand, and deploy intelligent BESS solutions where they create measurable savings.",
-  keywords: [
-    "BESS Malaysia",
-    "Battery Energy Storage System",
-    "TNB Maximum Demand",
-    "peak shaving Malaysia",
-    "energy audit Malaysia",
-    "C&I energy optimization",
-  ],
+  title: homeMeta.title,
+  description: homeMeta.description,
   openGraph: {
-    title: "FaradayBESS | BESS Malaysia for TNB Maximum Demand & Peak Shaving",
-    description:
-      "Audit energy usage, control peak demand, and deploy intelligent Battery Energy Storage Systems where they create measurable savings.",
+    title: homeMeta.title,
+    description: homeMeta.description,
     url: SITE_URL,
-    siteName: "FaradayBESS",
+    siteName: brand.name,
     locale: "en_MY",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "FaradayBESS | BESS Malaysia for Peak Shaving",
-    description:
-      "Cut TNB Maximum Demand charges with intelligent BESS peak shaving.",
+    title: homeMeta.title,
+    description: homeMeta.description,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0B0D",
+  themeColor: "#0A0A0B",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,16 +55,16 @@ export const viewport: Viewport = {
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "FaradayBESS",
+  name: brand.name,
   url: SITE_URL,
-  description:
-    "Malaysian C&I energy optimization company helping businesses audit energy usage, control TNB Maximum Demand charges, and deploy Battery Energy Storage Systems where they create measurable savings.",
+  description: brand.boilerplate,
   areaServed: { "@type": "Country", name: "Malaysia" },
   knowsAbout: [
     "Battery Energy Storage Systems",
+    "TNB maximum demand charges",
+    "BESS installation Malaysia",
+    "BESS commissioning Malaysia",
     "Peak shaving",
-    "TNB Maximum Demand charges",
-    "Energy audit",
   ],
 };
 
@@ -76,14 +74,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="bg-ink text-snow">
+    <html
+      lang="en"
+      className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}
+    >
+      <body className="bg-carbon text-titanium">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-accent focus:px-4 focus:py-2 focus:text-carbon"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

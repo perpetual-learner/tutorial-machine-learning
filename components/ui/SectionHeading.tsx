@@ -1,56 +1,34 @@
-import { ReactNode } from "react";
-import Reveal from "./Reveal";
+import type { ReactNode } from "react";
 
-export function Eyebrow({
-  children,
-  dark = false,
-}: {
-  children: ReactNode;
-  dark?: boolean;
-}) {
-  return (
-    <span
-      className={`eyebrow ${dark ? "!text-ink/50" : ""}`}
-    >
-      <span className="h-px w-7 bg-current-gradient" aria-hidden="true" />
-      {children}
-    </span>
-  );
-}
-
+/**
+ * Section header pattern: mono eyebrow index + oversized display h2.
+ * `tone` follows the surface the section sits on.
+ */
 export default function SectionHeading({
+  index,
   eyebrow,
   children,
+  tone = "dark",
   className = "",
-  dark = false,
-  align = "left",
 }: {
-  eyebrow?: ReactNode;
+  index?: string;
+  eyebrow: string;
   children: ReactNode;
+  tone?: "dark" | "light";
   className?: string;
-  dark?: boolean;
-  align?: "left" | "center";
 }) {
+  const heading = tone === "dark" ? "text-paper" : "text-carbon";
   return (
-    <div
-      className={`flex flex-col gap-5 ${
-        align === "center" ? "items-center text-center" : ""
-      } ${className}`}
-    >
-      {eyebrow && (
-        <Reveal>
-          <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-        </Reveal>
-      )}
-      <Reveal delay={0.05}>
-        <h2
-          className={`max-w-3xl font-display text-3xl font-semibold leading-[1.08] tracking-tightest sm:text-4xl md:text-[44px] ${
-            dark ? "text-ink" : "text-snow"
-          }`}
-        >
-          {children}
-        </h2>
-      </Reveal>
+    <div className={className}>
+      <p className="eyebrow">
+        {index && <span className="mr-3">{index}</span>}
+        {eyebrow}
+      </p>
+      <h2
+        className={`mt-4 max-w-4xl font-display text-3xl font-semibold leading-[1.04] tracking-display sm:text-4xl lg:text-[44px] ${heading}`}
+      >
+        {children}
+      </h2>
     </div>
   );
 }

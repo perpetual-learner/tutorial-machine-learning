@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#0A0A0B"/>
+  <!-- geometric F: two bars + stem, engineering-mark style -->
+  <rect x="9" y="7" width="14" height="3.2" fill="#F4F4F2"/>
+  <rect x="9" y="14.4" width="10.5" height="3.2" fill="#F4F4F2"/>
+  <rect x="9" y="7" width="3.2" height="18" fill="#F4F4F2"/>
+  <rect x="20.8" y="21.8" width="3.2" height="3.2" fill="#FF4D00"/>
+</svg>
