@@ -1,4 +1,10 @@
-# FaradayBESS — Design Plan (v1, awaiting sign-off)
+# FaradayBESS — Design Plan (v2, decisions locked)
+
+> Sign-offs received: **Q1 = A "Molten"** (#FF4D00 dark / #B93A00 light),
+> **Q2 = Living Battery Stack**, **Q3 = calculator built fresh to spec**,
+> **Q4 = removal list confirmed**. Tokens below are live in
+> `tailwind.config.ts` + `app/globals.css`; this file remains the
+> source of truth for future sessions.
 
 Source of truth for tokens, type, spacing, motion, and the signature-moment budget.
 No page code gets written until the open questions at the bottom are signed off.
