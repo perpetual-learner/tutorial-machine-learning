@@ -2,9 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Motion tokens — DESIGN_PLAN.md §6 ─────────────────────────────────── */
 :root {
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-relay: cubic-bezier(0.7, 0, 0.2, 1);
+  --dur-tick: 150ms;
+  --dur-move: 400ms;
+  --dur-scene: 900ms;
+  --accent: #ff4d00;
+  --accent-deep: #b93a00;
 }
 
 * {
@@ -14,83 +20,154 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #0a0b0d;
+  background-color: #0a0a0b;
 }
 
 body {
-  background-color: #0a0b0d;
-  color: #f5f5f7;
+  background-color: #0a0a0b;
+  color: #b9bdc4;
   font-family: var(--font-sans);
-  overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(255, 45, 45, 0.85);
-  color: #fff;
+  background: var(--accent);
+  color: #0a0a0b;
 }
 
-/* Custom scrollbar — subtle, premium */
+/* Accent is never decorative-only: focus states spend it too. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+.on-paper :focus-visible {
+  outline-color: var(--accent-deep);
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0b0d;
+  background: #0a0a0b;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2c31;
-  border-radius: 999px;
-  border: 3px solid #0a0b0d;
+  background: #26282c;
+  border: 3px solid #0a0a0b;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3d44;
+  background: #3a3d42;
 }
 
 @layer components {
   .container-px {
-    @apply mx-auto w-full max-w-container px-6 md:px-10;
-  }
-
-  .gradient-text {
-    @apply bg-current-gradient bg-clip-text text-transparent;
-    background-size: 200% auto;
+    @apply mx-auto w-full max-w-container px-5 sm:px-8 md:px-10;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.22em] text-ash;
+    @apply font-mono text-[12px] uppercase tracking-[0.22em] text-ash;
   }
 
-  /* faint engineering grid background */
-  .bg-grid {
-    background-image: linear-gradient(
-        to right,
-        rgba(255, 255, 255, 0.04) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 56px 56px;
+  /* single-pixel engineering rules — borders, not shadows */
+  .rule {
+    @apply border-t border-steel;
+  }
+  .rule-light {
+    @apply border-t border-carbon/15;
   }
 
-  .bg-grid-dark-on-light {
-    background-image: linear-gradient(
-        to right,
-        rgba(10, 11, 13, 0.05) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, rgba(10, 11, 13, 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
+  /* schedule-table row: the anti-icon-grid list primitive */
+  .sched-row {
+    @apply grid grid-cols-[3.5rem_1fr] gap-4 border-t border-steel py-5 sm:grid-cols-[4.5rem_1fr] sm:gap-6;
   }
-
-  .hairline {
-    @apply border-white/[0.08];
+  .sched-index {
+    @apply font-mono text-[13px] leading-6 text-ash;
   }
 }
 
-/* keep anchor targets clear of the fixed header */
+/* film grain — inline SVG turbulence, no network, no JS */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ambient hero drift — pure CSS, replaces any shader dependency on the LCP path */
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-2%, -1%, 0) scale(1.04);
+  }
+}
+.ambient {
+  background:
+    radial-gradient(120% 90% at 70% 10%, #17181b 0%, transparent 55%),
+    radial-gradient(90% 70% at 15% 85%, #121316 0%, transparent 60%),
+    #0a0a0b;
+}
+.ambient-drift {
+  animation: ambient-drift 26s ease-in-out infinite;
+  will-change: transform;
+}
+
 section[id] {
   scroll-margin-top: 84px;
 }
 
-/* Respect reduced motion globally */
+/* range inputs — steel track, accent square thumb (calculator) */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #26282c;
+}
+input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: #26282c;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -8px;
+  height: 18px;
+  width: 18px;
+  border-radius: 2px;
+  background: var(--accent);
+  border: none;
+}
+input[type="range"]::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 2px;
+  background: var(--accent);
+  border: none;
+}
+input[type="range"]:focus-visible {
+  outline: none;
+}
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+input[type="range"]:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Reduced motion: every animated element must land in its final state. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -101,5 +178,6 @@ section[id] {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
